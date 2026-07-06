@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Oura Ring health dashboard for Meta Ray-Ban Display glasses.">
+  <meta name="mrbd-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000000">
+  <title>Oura Display</title>
+  <style>
+    body:not(.app-ready)::before {
+      content: "Oura Display loading...";
+      position: fixed;
+      inset: 8px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #e8fff8;
+      color: #06110f;
+      border: 3px solid #29d6b3;
+      border-radius: 8px;
+      font: 800 26px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      text-align: center;
+    }
+  </style>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" aria-live="polite">
+    <section id="dashboard" class="screen">
+      <header class="topbar">
+        <div class="title-block">
+          <h1>Oura Display</h1>
+          <p id="status-line">Demo mode</p>
+        </div>
+        <button class="icon-button focusable" type="button" data-action="refresh" aria-label="Refresh">↻</button>
+        <button class="icon-button focusable" type="button" data-action="setup" aria-label="Setup">⚙</button>
+      </header>
+
+      <main class="dashboard-grid">
+        <article class="score-card focusable" tabindex="0" aria-label="Readiness score">
+          <div class="score-ring" id="readiness-ring">
+            <span id="readiness-score">82</span>
+            <small>Ready</small>
+          </div>
+          <div class="score-copy">
+            <h2 id="headline">Balanced recovery</h2>
+            <p id="subhead">Sleep and recovery are steady today.</p>
+          </div>
+        </article>
+
+        <section class="metric-row" aria-label="Today metrics">
+          <article class="metric-card focusable" tabindex="0">
+            <span class="metric-label">Sleep</span>
+            <strong id="sleep-score">91</strong>
+            <small id="sleep-detail">7h 42m</small>
+          </article>
+          <article class="metric-card focusable" tabindex="0">
+            <span class="metric-label">HRV</span>
+            <strong id="hrv-value">58</strong>
+            <small>ms avg</small>
+          </article>
+          <article class="metric-card focusable" tabindex="0">
+            <span class="metric-label">Steps</span>
+            <strong id="steps-value">8.2k</strong>
+            <small id="activity-score">Activity 78</small>
+          </article>
+        </section>
+
+        <section class="trend-card focusable" tabindex="0" aria-label="Seven day trend">
+          <div class="trend-head">
+            <span>7 day trend</span>
+            <strong id="trend-label">Stable</strong>
+          </div>
+          <div id="trend-bars" class="trend-bars"></div>
+        </section>
+      </main>
+
+      <nav class="action-rail" aria-label="Dashboard actions">
+        <button class="rail-button focusable" type="button" data-action="refresh"><span>↻</span><b>Refresh</b></button>
+        <button class="rail-button focusable" type="button" data-action="sleep"><span>☾</span><b>Sleep</b></button>
+        <button class="rail-button focusable" type="button" data-action="activity"><span>◇</span><b>Move</b></button>
+        <button class="rail-button focusable" type="button" data-action="setup"><span>⚙</span><b>Setup</b></button>
+      </nav>
+    </section>
+
+    <section id="detail" class="screen hidden">
+      <header class="topbar">
+        <button class="icon-button focusable" type="button" data-action="back" aria-label="Back">←</button>
+        <div class="title-block">
+          <h1 id="detail-title">Sleep</h1>
+          <p id="detail-date">Latest data</p>
+        </div>
+      </header>
+      <main id="detail-list" class="detail-list"></main>
+    </section>
+
+    <section id="setup" class="screen hidden">
+      <header class="topbar">
+        <button class="icon-button focusable" type="button" data-action="back" aria-label="Back">←</button>
+        <div class="title-block">
+          <h1>Connect Proxy</h1>
+          <p id="setup-status">Oura token stays in Worker secrets</p>
+        </div>
+      </header>
+
+      <main class="setup-panel">
+        <label class="token-label" for="proxy-input">Worker URL</label>
+        <input id="proxy-input" class="token-input focusable single-line" type="url" placeholder="https://...workers.dev">
+        <label class="token-label" for="pin-input">App PIN</label>
+        <input id="pin-input" class="token-input focusable single-line" type="password" inputmode="numeric" placeholder="PIN from Worker secret">
+        <div class="setup-actions">
+          <button class="setup-button focusable primary" type="button" data-action="save-connection">Save</button>
+          <button class="setup-button focusable" type="button" data-action="clear-connection">Clear</button>
+        </div>
+        <p class="setup-note">You can also open once with #proxy=WORKER_URL&pin=PIN. The app saves them locally and hides them from the address bar.</p>
+      </main>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
